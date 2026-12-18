@@ -80,3 +80,11 @@ jobs:
           git add micacode-studio.apk
           git commit -m "APK MicaCode Studio 3.${{ github.run_number }}"
           git push
+      - name: Publier la Release (page « Releases » du dépôt)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v3.${{ github.run_number }}" micacode-studio.apk \
+            --title "MicaCode Studio 3.${{ github.run_number }}" \
+            --notes "APK signée avec votre clé. Téléchargez micacode-studio.apk ci-dessous." \
+            --latest
